@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/forms";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-primary: #197fe6;
+    --color-background-light: #f6f7f8;
+    --color-background-dark: #111a22;
+    --color-surface-dark: #1e293b;
+
+    --font-sans: Inter, "Noto Sans", sans-serif;
+    --font-display: Inter, "Noto Sans", sans-serif;
+}
+
+/* Force dark mode to be class-based if needed, or rely on default if it detects class. 
+   Actually, creating a utility for body to use the theme colors. */
+
+@layer base {
+    body {
+        @apply bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display antialiased;
+    }
+}
