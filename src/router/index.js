@@ -38,6 +38,11 @@ const router = createRouter({
             path: '/tags/:slug',
             name: 'tag',
             component: () => import('../views/ArchiveView.vue')
+        },
+        {
+            path: '/modules/:slug',
+            name: 'module',
+            component: () => import('../views/ModuleView.vue')
         }
     ],
     scrollBehavior(to, from, savedPosition) {
